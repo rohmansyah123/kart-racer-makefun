@@ -1,12 +1,19 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Senja Kart GP — Sunset Bay Grand Prix
+//
+// A top-down kart racer set on a seaside circuit at golden hour, where eight
+// karts jostle through three laps of hairpins, a bridge, and a harbour
+// straight. Item boxes hand out nitro boosts, a protective shield, slippery
+// oil slicks, and homing rockets, while holding a drift through a corner
+// charges a mini-turbo that rewards clean lines. Seven AI rivals chase their
+// own racing lines, defend positions, and fire items back, so no lap stays
+// quiet for long. Engine hum, skids, and item chimes are synthesised live
+// with WebAudio — no audio files to load.
+//
+// The whole game ships as plain static files under game/ (index.html plus
+// its modules), so it runs offline in a desktop browser with no network
+// request and no external library. This entrypoint simply hands that folder
+// in: it copies game/ and screenshots/ beside this file to the output
+// directory and writes dossier.json there for the judge.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +28,9 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const GAME_TITLE = 'Senja Kart GP — Sunset Bay Grand Prix';
+console.log(`${GAME_TITLE}: 8 karts, 3 laps, nitro/shield/oil/rocket items and drift mini-turbos — packaging the offline static game for judging.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
